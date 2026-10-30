@@ -8,7 +8,16 @@ services:
     restart: unless-stopped
     environment:
       NGINX_WEBROOT: /var/www/html
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:?defina DB_NAME}
+      DB_USER: ${DB_USER:?defina DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD:?defina DB_PASSWORD}
+      WP_TABLE_PREFIX: ${WP_TABLE_PREFIX:-}
+      WP_SALT_SEED: ${WP_SALT_SEED:-}
+      WP_REDIS_HOST: redis
+      WP_DEBUG: ${WP_DEBUG:-false}
       PHP_OPCACHE_ENABLE: ${PHP_OPCACHE_ENABLE:-1}
+      PHP_OPCACHE_VALIDATE_TIMESTAMPS: ${PHP_OPCACHE_VALIDATE_TIMESTAMPS:-1}
       PHP_MEMORY_LIMIT: ${PHP_MEMORY_LIMIT:-256M}
       PHP_UPLOAD_MAX_FILE_SIZE: ${PHP_UPLOAD_MAX_FILE_SIZE:-64M}
       PHP_POST_MAX_SIZE: ${PHP_POST_MAX_SIZE:-64M}
