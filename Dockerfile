@@ -1,8 +1,8 @@
-ARG PHP_VERSION=8.4
-FROM wordpress:6-php${PHP_VERSION}-fpm AS wp
+ARG PHP_VERSION=8.5
+FROM wordpress:php${PHP_VERSION}-fpm AS wp
 
 FROM serversideup/php:${PHP_VERSION}-fpm-nginx
-ARG PHP_EXTENSIONS="gd intl zip exif imagick bcmath mysqli redis"
+ARG PHP_EXTENSIONS="bcmath exif gd imagick intl mysqli zip opcache"
 
 USER root
 RUN install-php-extensions ${PHP_EXTENSIONS}
