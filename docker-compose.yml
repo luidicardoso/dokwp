@@ -3,19 +3,22 @@ services:
     build:
       context: .
       args:
-        PHP_VERSION: ${PHP_VERSION:-8.4}
-        PHP_EXTENSIONS: ${PHP_EXTENSIONS:-gd intl zip exif imagick bcmath mysqli redis}
+        PHP_VERSION: ${PHP_VERSION:-8.5}
+        PHP_EXTENSIONS: ${PHP_EXTENSIONS:-bcmath exif gd imagick intl mysqli zip opcache}
     restart: unless-stopped
     environment:
       NGINX_WEBROOT: /var/www/html
-      PHP_UPLOAD_MAX_FILE_SIZE: 2G
-      PHP_POST_MAX_SIZE: 2G
-      PHP_MEMORY_LIMIT: 512M
-      PHP_MAX_EXECUTION_TIME: 600
+      PHP_OPCACHE_ENABLE: ${PHP_OPCACHE_ENABLE:-1}
+      PHP_MEMORY_LIMIT: ${PHP_MEMORY_LIMIT:-256M}
+      PHP_UPLOAD_MAX_FILE_SIZE: ${PHP_UPLOAD_MAX_FILE_SIZE:-64M}
+      PHP_POST_MAX_SIZE: ${PHP_POST_MAX_SIZE:-64M}
+      PHP_MAX_EXECUTION_TIME: ${PHP_MAX_EXECUTION_TIME:-60}
+      PHP_MAX_INPUT_VARS: ${PHP_MAX_INPUT_VARS:-3000}
     volumes:
       - wp_data:/var/www/html
     depends_on:
       - db
+      - redis
 
   db:
     image: mariadb:11
@@ -27,6 +30,11 @@ services:
       MARIADB_RANDOM_ROOT_PASSWORD: "1"
     volumes:
       - db_data:/var/lib/mysql
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --maxmemory ${REDIS_MAXMEMORY:-128mb} --maxmemory-policy allkeys-lru --save ""
 
 volumes:
   wp_data:
