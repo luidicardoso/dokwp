@@ -56,6 +56,7 @@ if (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https') {
 // Redis Object Cache
 define('WP_REDIS_HOST', getenv('WP_REDIS_HOST') ?: 'redis');
 
+define('WP_CACHE', true);
 define('FS_METHOD', 'direct');
 define('WP_DEBUG', filter_var(getenv('WP_DEBUG'), FILTER_VALIDATE_BOOLEAN));
 define('WP_DEBUG_DISPLAY', filter_var(getenv('WP_DEBUG'), FILTER_VALIDATE_BOOLEAN));
